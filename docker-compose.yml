@@ -1,0 +1,16 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    user: "${UID}:${GID}"
+    working_dir: /app
+    environment:
+      - CARGO_HOME=/app/.cargo
+    volumes:
+      - .:/app
+      - cargo-cache:/app/.cargo
+    command: sleep infinity
+
+volumes:
+  cargo-cache:
